@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10121b">
+    <title>MSRP Community</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="MSRP Community home">
+        <span class="brand-mark">M</span>
+        <span>MSRP <span class="muted">COMMUNITY</span></span>
+      </a>
+      <div class="top-actions">
+        <span id="account-label" class="account-label"></span>
+        <a id="login-link" class="button button-small" href="/auth/login">Continue with Discord <span aria-hidden="true">↗</span></a>
+        <button id="logout-button" class="button button-small button-quiet hidden" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR COMMUNITY, CONNECTED</div>
+        <h1>Good people.<br><span class="gradient-text">Better community.</span></h1>
+        <p class="hero-copy">Verify your Discord account, get the member role, and reach the right team with a private support ticket.</p>
+        <a id="hero-login" class="button button-primary" href="/auth/login">Get started with Discord <span aria-hidden="true">→</span></a>
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-star star-one">✦</div>
+        <div class="hero-star star-two">✧</div>
+      </section>
+
+      <section class="dashboard-grid" aria-label="Community dashboard">
+        <article class="card verify-card">
+          <div class="card-icon icon-purple">✓</div>
+          <div class="card-heading">
+            <p class="eyebrow">MEMBER ACCESS</p>
+            <h2>Verify your account</h2>
+          </div>
+          <p class="card-copy">Connect your Discord account and claim your verified member role. One click and you’re in.</p>
+          <div id="verify-state" class="status-line"><span class="status-dot"></span><span>Sign in to get started</span></div>
+          <button id="verify-button" class="button button-primary button-wide" type="button" disabled>Verify with Discord <span aria-hidden="true">→</span></button>
+          <p id="verify-message" class="form-message" role="status"></p>
+        </article>
+
+        <article class="card ticket-card">
+          <div class="card-icon icon-blue">✳</div>
+          <div class="card-heading">
+            <p class="eyebrow">HERE TO HELP</p>
+            <h2>Support, made simple</h2>
+          </div>
+          <p class="card-copy">Pick a category in Discord and a private ticket opens just for you and the support team.</p>
+          <ul class="category-list">
+            <li><span class="category-dot dot-violet"></span>Report bug</li>
+            <li><span class="category-dot dot-coral"></span>Report staff</li>
+            <li><span class="category-dot dot-blue"></span>High rank support</li>
+            <li><span class="category-dot dot-green"></span>General support</li>
+          </ul>
+          <p class="subtle-note">Use <code>/ticket-panel</code> in your server to post the menu.</p>
+        </article>
+
+        <article class="card staff-card">
+          <div class="staff-heading">
+            <div class="card-icon icon-gold">✦</div>
+            <div class="card-heading">
+              <p class="eyebrow">TEAM TOOLS</p>
+              <h2>Staff panel</h2>
+            </div>
+            <span class="lock-badge">PRIVATE</span>
+          </div>
+          <p class="card-copy">Unlock the staff workspace to publish a custom embed to a server text channel.</p>
+          <form id="staff-unlock-form" class="inline-form">
+            <label class="sr-only" for="staff-code">Staff access code</label>
+            <input id="staff-code" name="code" type="password" placeholder="Enter staff access code" autocomplete="current-password" required>
+            <button class="button button-secondary" type="submit">Unlock</button>
+          </form>
+          <form id="embed-form" class="embed-form hidden">
+            <label>Channel ID<input name="channelId" inputmode="numeric" placeholder="Discord text channel ID" required></label>
+            <label>Title<input name="title" maxlength="256" placeholder="Announcement title" required></label>
+            <label>Description<textarea name="description" maxlength="4096" rows="4" placeholder="Write your message..." required></textarea></label>
+            <div class="form-row">
+              <label>Embed color<input name="color" type="color" value="#5865f2" required></label>
+              <label>Footer <span class="optional">(optional)</span><input name="footer" maxlength="2048" placeholder="A short sign-off"></label>
+            </div>
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">Publish embed <span aria-hidden="true">→</span></button>
+              <button id="staff-lock-button" class="button button-quiet" type="button">Lock panel</button>
+            </div>
+          </form>
+          <p id="staff-message" class="form-message" role="status"></p>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <span>Made for the community <span class="heart">♥</span></span>
+        <span class="footer-note">Discord-connected · Private by design</span>
+      </footer>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
